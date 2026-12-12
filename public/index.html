@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ULISAimGo – Mỗi mục tiêu đều có lộ trình, mỗi nỗ lực đều có minh chứng.</title>
+<meta name="description" content="ULISAimGo là cổng thông tin định hướng mục tiêu và quản lý minh chứng dành cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN.">
+<meta name="theme-color" content="#2c56b3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ULISAimGo – Mỗi mục tiêu đều có lộ trình, mỗi nỗ lực đều có minh chứng.">
+<meta property="og:description" content="Cổng thông tin định hướng mục tiêu và quản lý minh chứng dành cho sinh viên ULIS – ĐHQGHN.">
+<meta property="og:image" content="/images/og-image.jpg">
+<meta property="og:locale" content="vi_VN">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- Bộ biểu tượng dùng chung -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 2.5 11.2a1 1 0 0 0 1.3 1.5l.7-.6V20a1 1 0 0 0 1 1H10v-6h4v6h4.5a1 1 0 0 0 1-1v-7.9l.7.6a1 1 0 0 0 1.3-1.5Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4.1l2 2.2h6.9A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.2" fill="currentColor"/><path fill="currentColor" d="M3.8 21c.4-4.6 3.9-7.6 8.2-7.6s7.8 3 8.2 7.6Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5.5h16v10H9.5L5 19.5v-4H4Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Z"/><path fill="currentColor" d="M18.5 15c.3 2 1.2 3 3 3.2-1.8.3-2.7 1.2-3 3.3-.3-2.1-1.2-3-3-3.3 1.8-.2 2.7-1.2 3-3.2Z"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9"/><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M10 13h4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M6 3h8l4.5 4.5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M14 3v5h4.5M8.5 13h7M8.5 16.5h5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4Z"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="m3.5 16.5 5.5-5.5 4 4 7.5-7.5M15 7.5h5.5V13"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 12h17M15 6.5l5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M21 3 3 10.5l7 2.5 2.5 7Z"/><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M10 13 21 3"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18.5H15M12 20.5V12m-3 3 3-3 3 3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 8.5h3.5L9 6h6l1.5 2.5H20v10H4Z"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#gioi-thieu">Bỏ qua thanh điều hướng</a>
+
+<!-- ============ THANH ĐIỀU HƯỚNG ============ -->
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top" aria-label="ULISAimGo – về đầu trang">
+      <span class="logo-a">ULIS</span><span class="logo-b">AIMGo</span>
+    </a>
+    <nav class="nav" aria-label="Các mục">
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#tinh-nang">Tính năng</a>
+      <a href="#loi-ich">Lợi ích</a>
+      <a href="#phan-hoi">Phản hồi</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+      <a href="#ve-chung-toi">Về chúng tôi</a>
+    </nav>
+    <a class="btn btn-y top-cta" href="#gop-y"><svg><use href="#i-send"/></svg>Gửi góp ý</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="trang-chu">
+  <img class="hero-art" src="/images/minh-hoa-truong.jpg" alt="" aria-hidden="true">
+  <div class="wrap hero-in">
+    <div class="hero-tx">
+      <p class="eb"><span class="dot"></span>Dành cho sinh viên ULIS · ĐHQGHN</p>
+      <h1>Mỗi mục tiêu đều có <span class="hl-b">lộ trình</span>,<br>mỗi nỗ lực đều có <span class="hl-r">minh chứng.</span></h1>
+      <p class="lead">ULISAimGo là cổng thông tin định hướng mục tiêu và quản lý minh chứng dành cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN.</p>
+      <div class="chips" aria-label="Danh mục">
+        <span class="chip on">Sự kiện</span><span class="chip">Sinh viên 5 Tốt</span><span class="chip">Minh chứng</span><span class="chip">Portfolio</span>
+      </div>
+      <div class="hero-btns">
+        <a class="btn btn-b" href="#tinh-nang">Khám phá tính năng <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#gop-y">Góp ý cho nhóm</a>
+      </div>
+    </div>
+
+    <div class="hero-vis" aria-label="Giao diện ứng dụng ULISAimGo">
+      <figure class="ph ph-back ph-l"><img src="/images/man-hinh-kho-minh-chung.webp" alt="Màn hình Kho lưu trữ chứng nhận" width="390" height="790"></figure>
+      <figure class="ph ph-front"><img src="/images/man-hinh-trang-chu.webp" alt="Màn hình trang chủ ULISAimGo với tiến độ Sinh viên 5 Tốt" width="390" height="790" fetchpriority="high"></figure>
+      <figure class="ph ph-back ph-r"><img src="/images/man-hinh-ho-so.webp" alt="Màn hình Hồ sơ năng lực cá nhân" width="390" height="790"></figure>
+
+      <div class="float f-gauge" aria-hidden="true">
+        <svg viewBox="0 0 120 66" class="gauge"><path d="M10 60a50 50 0 0 1 100 0" pathLength="100" class="g-bg"/><path d="M10 60a50 50 0 0 1 100 0" pathLength="100" class="g-red"/><path d="M10 60a50 50 0 0 1 100 0" pathLength="100" class="g-blue"/></svg>
+        <div><b class="count" data-to="72">72</b><b>%</b><span>Sinh viên 5 tốt</span></div>
+      </div>
+      <div class="float f-bar" aria-hidden="true">
+        <div class="bar"><i></i></div>
+        <b>4/5</b><span>Tiêu chí</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GIỚI THIỆU ============ -->
+<section class="sec" id="gioi-thieu">
+  <div class="wrap intro">
+    <div class="sh rv">
+      <p class="eb"><span class="num">01</span>Giới thiệu dự án</p>
+      <h2>Một nền tảng,<br><span class="em">trọn hành trình sinh viên.</span></h2>
+    </div>
+    <div class="intro-body rv">
+      <p>ULISAimGo là dự án xây dựng <strong>cổng thông tin định hướng mục tiêu và quản lý minh chứng</strong> dành cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN.</p>
+      <p>Dự án ra đời với mong muốn giúp sinh viên quản lý hoạt động, theo dõi thành tích và lưu trữ minh chứng một cách khoa học, tập trung trên cùng một nền tảng.</p>
+    </div>
+    <article class="mission rv">
+      <span class="mission-ic"><svg><use href="#i-target"/></svg></span>
+      <div>
+        <p class="eb eb-y">Sứ mệnh</p>
+        <p class="mission-tx">Đồng hành cùng sinh viên trong hành trình phát triển bản thân, chủ động tích lũy thành tích và xây dựng hồ sơ cá nhân chuyên nghiệp.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ TÍNH NĂNG ============ -->
+<section class="sec sec-tint" id="tinh-nang">
+  <div class="wrap">
+    <div class="sh sh-c rv">
+      <p class="eb"><span class="num">02</span>Tính năng</p>
+      <h2>5 tính năng chính<br><span class="em">ULISAimGo hướng đến.</span></h2>
+    </div>
+
+    <div class="feat-wrap">
+      <ol class="feats" role="tablist" aria-label="Các tính năng">
+        <li>
+          <button class="feat on" role="tab" aria-selected="true" aria-controls="feat-screen" data-img="/images/man-hinh-trang-chu.webp" data-alt="Màn hình trang chủ với mục Sự kiện sắp tới" data-focus="bottom">
+            <span class="feat-n">01</span>
+            <span class="feat-ic"><svg><use href="#i-cal"/></svg></span>
+            <span class="feat-tx"><b>Trung tâm thông tin sự kiện</b><span>Tổng hợp các hoạt động ngoại khóa, tình nguyện, hội thảo và sự kiện sinh viên, giúp người dùng dễ dàng cập nhật và không bỏ lỡ cơ hội.</span></span>
+          </button>
+          <figure class="feat-shot fs-bottom"><img src="/images/man-hinh-trang-chu.webp" alt="Màn hình trang chủ với mục Sự kiện sắp tới" loading="lazy" width="390" height="790"></figure>
+        </li>
+        <li>
+          <button class="feat" role="tab" aria-selected="false" aria-controls="feat-screen" data-img="/images/man-hinh-trang-chu.webp" data-alt="Màn hình trang chủ với tiến độ Sinh viên 5 Tốt và kết quả học tập" data-focus="top">
+            <span class="feat-n">02</span>
+            <span class="feat-ic"><svg><use href="#i-target"/></svg></span>
+            <span class="feat-tx"><b>Quản lý mục tiêu và tiến độ</b><span>Phân loại các tiêu chí Sinh viên 5 Tốt, điểm rèn luyện và hoạt động ngoại khóa. Thanh tiến trình giúp sinh viên nhận biết nội dung đã hoàn thành và còn thiếu.</span></span>
+          </button>
+          <figure class="feat-shot"><img src="/images/man-hinh-trang-chu.webp" alt="Màn hình trang chủ với tiến độ Sinh viên 5 Tốt" loading="lazy" width="390" height="790"></figure>
+        </li>
+        <li>
+          <button class="feat" role="tab" aria-selected="false" aria-controls="feat-screen" data-img="/images/man-hinh-goi-y-hoat-dong.webp" data-alt="Màn hình Gợi ý hoạt động">
+            <span class="feat-n">03</span>
+            <span class="feat-ic"><svg><use href="#i-spark"/></svg></span>
+            <span class="feat-tx"><b>Gợi ý hoạt động phù hợp</b><span>Đề xuất các sự kiện dựa trên những tiêu chí sinh viên chưa hoàn thành, hỗ trợ xây dựng kế hoạch phát triển cá nhân.</span></span>
+          </button>
+          <figure class="feat-shot"><img src="/images/man-hinh-goi-y-hoat-dong.webp" alt="Màn hình Gợi ý hoạt động" loading="lazy" width="390" height="790"></figure>
+        </li>
+        <li>
+          <button class="feat" role="tab" aria-selected="false" aria-controls="feat-screen" data-img="/images/man-hinh-kho-minh-chung.webp" data-alt="Màn hình Kho lưu trữ chứng nhận">
+            <span class="feat-n">04</span>
+            <span class="feat-ic"><svg><use href="#i-archive"/></svg></span>
+            <span class="feat-tx"><b>Kho lưu trữ minh chứng điện tử</b><span>Cho phép tải lên, phân loại và quản lý giấy chứng nhận, hình ảnh, tài liệu minh chứng, hạn chế thất lạc và tiết kiệm thời gian tìm kiếm.</span></span>
+          </button>
+          <figure class="feat-shot"><img src="/images/man-hinh-kho-minh-chung.webp" alt="Màn hình Kho lưu trữ chứng nhận" loading="lazy" width="390" height="790"></figure>
+        </li>
+        <li>
+          <button class="feat" role="tab" aria-selected="false" aria-controls="feat-screen" data-img="/images/man-hinh-ho-so.webp" data-alt="Màn hình Hồ sơ năng lực cá nhân">
+            <span class="feat-n">05</span>
+            <span class="feat-ic"><svg><use href="#i-file"/></svg></span>
+            <span class="feat-tx"><b>Xuất Portfolio cá nhân</b><span>Tự động tổng hợp thành tích và minh chứng thành hồ sơ cá nhân, phục vụ ứng tuyển thực tập và xin việc.</span></span>
+          </button>
+          <figure class="feat-shot"><img src="/images/man-hinh-ho-so.webp" alt="Màn hình Hồ sơ năng lực cá nhân" loading="lazy" width="390" height="790"></figure>
+        </li>
+      </ol>
+
+      <div class="feat-stage" aria-live="polite">
+        <div class="stage-ring" aria-hidden="true"></div>
+        <figure class="ph ph-stage" id="feat-screen" role="tabpanel">
+          <img src="/images/man-hinh-trang-chu.webp" alt="Màn hình trang chủ với mục Sự kiện sắp tới" width="390" height="790" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LỢI ÍCH ============ -->
+<section class="sec" id="loi-ich">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="eb"><span class="num">03</span>Lợi ích tổng thể</p>
+      <h2>Ít tìm kiếm hơn,<br><span class="em">nhiều cơ hội hơn.</span></h2>
+    </div>
+    <ul class="bens">
+      <li class="ben rv"><span class="ben-ic"><svg><use href="#i-clock"/></svg></span><b>Tiết kiệm thời gian</b><span>Hạn chế việc tìm kiếm thông tin ở nhiều nền tảng.</span></li>
+      <li class="ben rv"><span class="ben-ic"><svg><use href="#i-grid"/></svg></span><b>Quản lý khoa học</b><span>Tập trung sự kiện, chứng nhận và thành tích.</span></li>
+      <li class="ben rv"><span class="ben-ic"><svg><use href="#i-compass"/></svg></span><b>Chủ động định hướng</b><span>Dễ dàng nhận biết những tiêu chí còn thiếu.</span></li>
+      <li class="ben rv"><span class="ben-ic"><svg><use href="#i-bell"/></svg></span><b>Không bỏ lỡ cơ hội</b><span>Cập nhật và gợi ý hoạt động phù hợp.</span></li>
+      <li class="ben ben-wide rv"><span class="ben-ic"><svg><use href="#i-trend"/></svg></span><b>Nâng cao năng lực cạnh tranh</b><span>Xây dựng Portfolio thể hiện năng lực và quá trình phát triển bản thân.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PHẢN HỒI NGƯỜI DÙNG ============ -->
+<section class="sec sec-tint" id="phan-hoi">
+  <div class="wrap">
+    <div class="sh rv">
+      <p class="eb"><span class="num">04</span>Phản hồi người dùng</p>
+      <h2>Sinh viên ULIS<br><span class="em">đã chia sẻ gì?</span></h2>
+    </div>
+    <div class="quotes">
+      <figure class="q q-big rv">
+        <span class="q-n">01</span>
+        <blockquote>“Mình mới vào trường nên chưa biết tìm thông tin về các hoạt động và tiêu chí Sinh viên 5 Tốt ở đâu. Nhiều khi thấy bạn bè tham gia mới biết trước đó có chương trình.”</blockquote>
+        <figcaption><span class="av">MA</span><span><b>Nguyễn Minh Anh</b>19 tuổi, sinh viên năm nhất</span></figcaption>
+        <p class="q-tv"><em>Triển vọng:</em> Mong muốn có một nơi tổng hợp sự kiện và thông tin dành cho sinh viên.</p>
+      </figure>
+      <figure class="q rv">
+        <span class="q-n">02</span>
+        <blockquote>“Mình tham gia khá nhiều hoạt động nhưng giấy chứng nhận lại lưu ở nhiều nơi: email, điện thoại, Google Drive. Khi cần tìm lại thì khá mất thời gian.”</blockquote>
+        <figcaption><span class="av">HN</span><span><b>Trần Hoàng Nam</b>20 tuổi, sinh viên năm hai</span></figcaption>
+        <p class="q-tv"><em>Triển vọng:</em> Cần một kho lưu trữ điện tử có khả năng phân loại và tìm kiếm thuận tiện.</p>
+      </figure>
+      <figure class="q rv">
+        <span class="q-n">03</span>
+        <blockquote>“Mình đang cố gắng đạt Sinh viên 5 Tốt nhưng đôi khi không biết bản thân còn thiếu tiêu chí nào. Việc tự tìm hiểu và đối chiếu khá mất công.”</blockquote>
+        <figcaption><span class="av">TH</span><span><b>Lê Thu Hà</b>21 tuổi, sinh viên năm ba</span></figcaption>
+        <p class="q-tv"><em>Triển vọng:</em> Mong muốn có công cụ theo dõi tiến độ và gợi ý những tiêu chí cần bổ sung.</p>
+      </figure>
+      <figure class="q rv">
+        <span class="q-n">04</span>
+        <blockquote>“Khi chuẩn bị ứng tuyển thực tập, mình nhận ra có khá nhiều thành tích nhưng chưa biết cách tổng hợp thành một hồ sơ rõ ràng.”</blockquote>
+        <figcaption><span class="av">ĐA</span><span><b>Phạm Đức Anh</b>22 tuổi, sinh viên năm cuối</span></figcaption>
+        <p class="q-tv"><em>Triển vọng:</em> Cần công cụ hỗ trợ tổng hợp thành tích thành Portfolio chuyên nghiệp.</p>
+      </figure>
+      <figure class="q rv">
+        <span class="q-n">05</span>
+        <blockquote>“Mình thường tìm sự kiện qua Facebook và các nhóm sinh viên nhưng thông tin khá phân tán, đôi khi còn bỏ lỡ thời hạn đăng ký.”</blockquote>
+        <figcaption><span class="av">NM</span><span><b>Nguyễn Ngọc Mai</b>20 tuổi, sinh viên năm hai</span></figcaption>
+        <p class="q-tv"><em>Triển vọng:</em> Mong muốn có hệ thống cập nhật và gợi ý hoạt động phù hợp.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HỎI ĐÁP ============ -->
+<section class="sec" id="hoi-dap">
+  <div class="wrap faq-wrap">
+    <div class="sh rv">
+      <p class="eb"><span class="num">05</span>FAQ</p>
+      <h2>Bạn đang<br><span class="em">thắc mắc gì?</span></h2>
+      <p>Những câu hỏi thường gặp về ULISAimGo. Chưa thấy câu mình cần? <a href="#gop-y">Gửi góp ý cho nhóm</a>.</p>
+    </div>
+    <div class="faq rv">
+      <details open><summary><span><i>1</i>ULISAimGo dành cho ai?</span><svg><use href="#i-chev"/></svg></summary><p>Dự án hướng đến toàn thể sinh viên ULIS, đặc biệt là những bạn muốn theo dõi mục tiêu và tích lũy thành tích.</p></details>
+      <details><summary><span><i>2</i>ULISAimGo có miễn phí không?</span><svg><use href="#i-chev"/></svg></summary><p>Dự án hướng đến xây dựng nền tảng dễ tiếp cận với sinh viên. Chính sách sử dụng sẽ được thông báo khi triển khai chính thức.</p></details>
+      <details><summary><span><i>3</i>Tôi có thể lưu trữ những loại minh chứng nào?</span><svg><use href="#i-chev"/></svg></summary><p>Các giấy chứng nhận, hình ảnh hoạt động, tài liệu xác nhận và minh chứng liên quan đến học tập, rèn luyện.</p></details>
+      <details><summary><span><i>4</i>Nền tảng có hỗ trợ theo dõi Sinh viên 5 Tốt không?</span><svg><use href="#i-chev"/></svg></summary><p>Có. Đây là một trong những định hướng chính, với chức năng phân loại tiêu chí và theo dõi tiến độ.</p></details>
+      <details><summary><span><i>5</i>Portfolio dùng để làm gì?</span><svg><use href="#i-chev"/></svg></summary><p>Giúp sinh viên tổng hợp thành tích, hoạt động cá nhân để phục vụ ứng tuyển thực tập và xin việc.</p></details>
+      <details><summary><span><i>6</i>ULISAimGo đã có thể sử dụng chưa?</span><svg><use href="#i-chev"/></svg></summary><p>Hiện dự án đang trong giai đoạn xây dựng ý tưởng và hoàn thiện định hướng phát triển.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VỀ CHÚNG TÔI ============ -->
+<section class="sec sec-tint" id="ve-chung-toi">
+  <div class="wrap">
+    <div class="sh sh-c rv">
+      <p class="eb"><span class="num">06</span>Về chúng tôi</p>
+      <h2>Nhóm <span class="em">AIMAZING</span></h2>
+      <p>Đội ngũ thực hiện đến từ Trường Đại học Ngoại ngữ – ĐHQGHN.</p>
+    </div>
+    <!--
+      THÊM ẢNH THÀNH VIÊN:
+      1. Chép ảnh vào thư mục public/images/team/ (ảnh vuông, ví dụ 400x400).
+      2. Trong ô .avatar của từng người, thay <span class="avatar-ph">…</span> bằng:
+         <img src="/images/team/ten-anh.jpg" alt="Họ tên thành viên" loading="lazy">
+    -->
+    <ul class="team">
+      <li class="rv"><div class="avatar"><span class="avatar-ph"><svg><use href="#i-camera"/></svg>Ảnh</span></div><b>Trần Linh Khuê</b><span class="msv">MSV: 25040734</span></li>
+      <li class="rv"><div class="avatar"><span class="avatar-ph"><svg><use href="#i-camera"/></svg>Ảnh</span></div><b>Vũ Trung Kiên</b><span class="msv">MSV: 25040107</span></li>
+      <li class="rv"><div class="avatar"><span class="avatar-ph"><svg><use href="#i-camera"/></svg>Ảnh</span></div><b>Trần Tuệ Lam</b><span class="msv">MSV: 25040740</span></li>
+      <li class="rv"><div class="avatar"><span class="avatar-ph"><svg><use href="#i-camera"/></svg>Ảnh</span></div><b>Mai Thị Ngọc Khuyên</b><span class="msv">MSV: 25041408</span></li>
+      <li class="rv"><div class="avatar"><span class="avatar-ph"><svg><use href="#i-camera"/></svg>Ảnh</span></div><b>Phạm Thị Thanh Lam</b><span class="msv">MSV: 25040739</span></li>
+      <li class="rv"><div class="avatar"><span class="avatar-ph"><svg><use href="#i-camera"/></svg>Ảnh</span></div><b>Phùng Minh Ngọc Lam</b><span class="msv">MSV: 25042459</span></li>
+      <li class="rv"><div class="avatar"><span class="avatar-ph"><svg><use href="#i-camera"/></svg>Ảnh</span></div><b>Nguyễn Trí Kiên</b><span class="msv">MSV: 25041922</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ GÓP Ý ============ -->
+<section class="sec" id="gop-y">
+  <div class="wrap">
+    <div class="gopy rv">
+      <div class="gopy-tx">
+        <p class="eb eb-w"><span class="num">07</span>Góp ý</p>
+        <h2>Ý tưởng của bạn<br><span class="em">giúp ULISAimGo tốt hơn.</span></h2>
+        <p>Bạn mong muốn ULISAimGo có thêm tính năng gì? Gặp khó khăn gì khi tìm sự kiện hay lưu minh chứng? Cứ chia sẻ thoải mái, nhóm AIMAZING đọc tất cả góp ý.</p>
+        <ul class="gopy-pts">
+          <li><svg><use href="#i-check"/></svg>Không cần đăng nhập</li>
+          <li><svg><use href="#i-check"/></svg>Tên và email không bắt buộc</li>
+        </ul>
+      </div>
+
+      <form class="form" name="gop-y" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="gopyForm">
+        <input type="hidden" name="form-name" value="gop-y">
+        <p class="hp"><label>Đừng điền ô này: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="form-h"><b>Bổ sung góp ý</b></p>
+        <div class="row2">
+          <label class="fld"><span>Họ tên</span><input type="text" name="ho-ten" placeholder="Nguyễn Văn A" autocomplete="name"></label>
+          <label class="fld"><span>Email</span><input type="email" name="email" placeholder="ban@gmail.com" autocomplete="email"></label>
+        </div>
+        <label class="fld"><span>Bạn là</span>
+          <select name="doi-tuong">
+            <option value="">Chọn…</option>
+            <option>Sinh viên năm nhất</option>
+            <option>Sinh viên năm hai</option>
+            <option>Sinh viên năm ba</option>
+            <option>Sinh viên năm cuối</option>
+            <option>Giảng viên / cán bộ</option>
+            <option>Khác</option>
+          </select>
+        </label>
+        <label class="fld"><span>Nội dung góp ý <em>*</em></span><textarea name="noi-dung" rows="5" required placeholder="Mình muốn ULISAimGo có thêm…"></textarea></label>
+        <button class="btn btn-y btn-full" type="submit"><svg><use href="#i-send"/></svg><span>Gửi góp ý</span></button>
+        <p class="form-msg" id="formMsg" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CHÂN TRANG ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="road" aria-hidden="true"></div>
+    <div class="foot-in">
+      <div class="foot-brand">
+        <a class="logo" href="#top"><span class="logo-a">ULIS</span><span class="logo-b">AIMGo</span></a>
+        <p class="foot-slogan">Mỗi mục tiêu đều có lộ trình, mỗi nỗ lực đều có minh chứng.</p>
+      </div>
+      <div>
+        <b>Các mục</b>
+        <a href="#gioi-thieu">Giới thiệu</a><a href="#tinh-nang">Tính năng</a><a href="#loi-ich">Lợi ích</a><a href="#phan-hoi">Phản hồi</a>
+      </div>
+      <div>
+        <b>&nbsp;</b>
+        <a href="#hoi-dap">Hỏi đáp</a><a href="#ve-chung-toi">Về chúng tôi</a><a href="#gop-y">Góp ý</a>
+      </div>
+      <div>
+        <b>Nhóm thực hiện</b>
+        <p>Nhóm AIMAZING<br>Trường Đại học Ngoại ngữ – ĐHQGHN</p>
+      </div>
+    </div>
+    <p class="copy">© 2026 ULISAimGo · Nhóm AIMAZING · Trường Đại học Ngoại ngữ – ĐHQGHN</p>
+  </div>
+</footer>
+
+<!-- Thanh điều hướng dưới cho điện thoại (theo mockup) -->
+<nav class="bnav" aria-label="Điều hướng nhanh">
+  <a href="#trang-chu" data-s="trang-chu" class="on" aria-label="Trang chủ"><svg><use href="#i-home"/></svg></a>
+  <a href="#tinh-nang" data-s="tinh-nang" aria-label="Tính năng"><svg><use href="#i-folder"/></svg></a>
+  <a href="#gop-y" data-s="gop-y" class="bnav-plus" aria-label="Gửi góp ý"><svg><use href="#i-plus"/></svg></a>
+  <a href="#phan-hoi" data-s="phan-hoi" aria-label="Phản hồi"><svg><use href="#i-star"/></svg></a>
+  <a href="#ve-chung-toi" data-s="ve-chung-toi" aria-label="Về chúng tôi"><svg><use href="#i-user"/></svg></a>
+</nav>
+
+<script src="/main.js" defer></script>
+</body>
+</html>
